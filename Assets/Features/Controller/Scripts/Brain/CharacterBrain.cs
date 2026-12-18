@@ -17,7 +17,7 @@ namespace Katheris.Controller.Brain
         [SerializeField] Transform cameraTransform;
 
         [Tooltip("Maximum time (in seconds) a pressed action remains valid inside the input buffer.")]
-        [SerializeField] float _bufferDuration;
+        [SerializeField] float _bufferDuration = 0.15f;
 
         /// <inheritdoc />
         public Vector3 MovementDirection { get; private set; }
@@ -39,6 +39,9 @@ namespace Katheris.Controller.Brain
 
         private void Awake()
         {
+            if (inputControllerReader == null) inputControllerReader = GetComponent<InputControllerReader>();
+            if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
+
             int action = Enum.GetValues(typeof(CharacterAction)).Length;
             bufferedExpiredTime = new float[action];
 
