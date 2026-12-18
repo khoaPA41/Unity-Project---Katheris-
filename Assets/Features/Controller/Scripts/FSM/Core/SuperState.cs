@@ -3,6 +3,10 @@ namespace Katheris.Controller.Core
 {
     public abstract class SuperState : State
     {
+        protected SuperState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
+        {
+        }
+
         public State CurrentSubState { get; private set; }
 
 
@@ -22,7 +26,14 @@ namespace Katheris.Controller.Core
         #region Overide State Method
         public override void Enter() => ChangeSubState(GetDefaultSubState());
 
+        public virtual void Enter(State entrySubState)
+        {
+            ChangeSubState(entrySubState ?? GetDefaultSubState());
+        }
+
+        // Tick off super state will call tick off sub state
         public override void Tick(float deltaTime) => CurrentSubState?.Tick(deltaTime);
+
         public override void Exit()
         {
             CurrentSubState?.Exit();

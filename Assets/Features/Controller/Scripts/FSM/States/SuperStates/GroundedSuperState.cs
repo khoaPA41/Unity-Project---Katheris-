@@ -1,0 +1,37 @@
+using Katheris.Controller.Core;
+
+namespace Katheris.Controller.States.SuperStates
+{
+    public class GroundedSuperState : SuperState
+    {
+        public GroundedSuperState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
+        {
+        }
+
+        protected override State GetDefaultSubState() => SM.MovementState;
+
+
+        public override void Tick(float deltaTime)
+        {
+            // 1. Check the first floor transfer first
+            if (SM.Brain.TryConsume(Brain.CharacterAction.Jump))
+            {
+                SM.ChangeSuperState(SM.InAirSuperState, SM.JumpState);
+                return;
+            }
+            // Ưu tiên 2: Rời khỏi mặt đất (bước hụt khỏi mép bục)
+            if (!SM.Motor.IsGrounded)
+            {
+                SM.ChangeSuperState(SM.InAirSuperState, SM.FallState);
+                return;
+            }
+
+            // 2. General physics laws when standing on the ground
+            SM.Motor.ApplyGroundDownwardForce();
+
+            // 3. Run the child SubState
+            base.Tick(deltaTime);
+        }
+
+    }
+}
