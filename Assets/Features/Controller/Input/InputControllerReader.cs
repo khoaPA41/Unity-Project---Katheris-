@@ -38,7 +38,11 @@ namespace Katheris.Controller.Input
         }
 
         private void OnEnable() => controller.Enable();
-        private void OnDisable() => controller.Disable();
+        private void OnDisable()
+        {
+            HardReset();
+            controller.Disable();
+        }
 
         // Dispose unmanaged Input System resources on destruction to prevent memory leaks
         private void OnDestroy() => controller?.Dispose();
@@ -96,7 +100,14 @@ namespace Katheris.Controller.Input
                 IsSprintHeld = false;
             }
         }
-
         #endregion
+
+        private void HardReset()
+        {
+            MoveInput = Vector2.zero;
+            LookInput = Vector2.zero;
+            IsSprintHeld = false;
+            IsAttackHeld = false;
+        }
     }
 }
