@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0498116145a248f46ae1e04f202989a3, type: 3}
+  m_Name: CharacterCombatProfile
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterCombatProfile
+  lightAttack:
+  - {fileID: 11400000, guid: d38aeb141ae338c428389b0dc112c6b3, type: 2}
+  - {fileID: 11400000, guid: bd1a73cb2b1aa714c936d50c4a77c632, type: 2}
+  - {fileID: 11400000, guid: e292bca7e58df12408adef5ce66d61ef, type: 2}
+  - {fileID: 11400000, guid: cf954c51f7b61414ab710c43dd7ca06d, type: 2}
+  heavyAttack: {fileID: 0}
