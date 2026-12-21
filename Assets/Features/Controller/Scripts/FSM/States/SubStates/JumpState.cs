@@ -1,26 +1,31 @@
+using Katheris.Controller.Animation;
 using Katheris.Controller.Core;
 using UnityEngine;
 
-public class JumpState : State
+namespace Katheris.Controller.States.SubState
 {
-    public JumpState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
+    public class JumpState : State
     {
-    }
+        public JumpState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
+        {
+        }
 
-    public override void Enter()
-    {
-        Debug.Log("Jump");
-        SM.Motor.Jump();
-    }
+        public override void Enter()
+        {
+            SM.CharacterAnimation.PlayAnimation(AnimationBaseHash.Jump, 0.1f, 0);
 
-    public override void Exit()
-    {
-    }
+            SM.Motor.Jump();
+            Debug.Log("Jump");
+        }
 
-    public override void Tick(float deltaTime)
-    {
-        if (SM.Motor.VerticalVelocity <= 0)
-            SM.CurrentSuperState.ChangeSubState(SM.FallState);
+        public override void Exit()
+        {
+        }
 
+        public override void Tick(float deltaTime)
+        {
+            if (SM.Motor.VerticalVelocity <= 0)
+                SM.CurrentSuperState.ChangeSubState(SM.FallState);
+        }
     }
 }

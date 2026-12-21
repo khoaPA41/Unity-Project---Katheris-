@@ -1,5 +1,6 @@
+using Katheris.Controller.Animation;
 using Katheris.Controller.Core;
-using UnityEngine;
+
 namespace Katheris.Controller.States.SuperStates
 {
     public class InAirSuperState : SuperState
@@ -10,11 +11,16 @@ namespace Katheris.Controller.States.SuperStates
 
         protected override State GetDefaultSubState() => SM.FallState;
 
+        public override void Enter()
+        {
+            base.Enter();
+        }
+
         public override void Tick(float deltaTime)
         {
             if (SM.Motor.IsGrounded && SM.Motor.VerticalVelocity <= 0f)
             {
-                SM.ChangeSuperState(SM.GroundedState, SM.MovementState);
+                SM.ChangeSuperState(SM.GroundedState, SM.LandingState);
                 return;
             }
 

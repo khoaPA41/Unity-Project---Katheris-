@@ -1,22 +1,32 @@
+using Katheris.Controller.Animation;
 using Katheris.Controller.Core;
 using UnityEngine;
 
-public class FallState : State
+namespace Katheris.Controller.States.SubState
 {
-    public FallState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
+    public class FallState : State
     {
-    }
+        public FallState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
+        {
+        }
 
-    public override void Enter()
-    {
-        Debug.Log("Fall");
-    }
+        public override void Enter()
+        {
+            SM.CharacterAnimation.PlayAnimation(AnimationBaseHash.Fall, 0.1f, 0);
+            Debug.Log("Fall");
+        }
 
-    public override void Exit()
-    {
-    }
+        public override void Exit()
+        {
+        }
 
-    public override void Tick(float deltaTime)
-    {
+        public override void Tick(float deltaTime)
+        {
+            if (SM.Motor.IsGrounded && SM.Motor.VerticalVelocity <= 0f)
+            {
+                SM.ChangeSuperState(SM.GroundedState, SM.LandingState);
+                return;
+            }
+        }
     }
 }
