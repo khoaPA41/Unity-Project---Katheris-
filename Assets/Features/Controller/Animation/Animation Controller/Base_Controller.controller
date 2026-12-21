@@ -6,15 +6,9 @@ AnimatorController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Character
+  m_Name: Base_Controller
   serializedVersion: 6
   m_AnimatorParameters:
-  - m_Name: Blend
-    m_Type: 1
-    m_DefaultFloat: 0
-    m_DefaultInt: 0
-    m_DefaultBool: 0
-    m_Controller: {fileID: 9100000}
   - m_Name: MovementX
     m_Type: 1
     m_DefaultFloat: 0
@@ -72,7 +66,7 @@ BlendTree:
   m_Name: Blend Tree
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 0}
+    m_Motion: {fileID: 7400000, guid: 1114dac0fea7fd94b9b2477c01aa5c99, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: 0}
     m_TimeScale: 1
@@ -80,7 +74,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: d594023edfb8ae440bad4fbcfa2844c4, type: 2}
+    m_Motion: {fileID: 7400000, guid: 19e959e8a4bcf87439a9c5a1ade502e5, type: 2}
     m_Threshold: 0.09375
     m_Position: {x: 0, y: 1}
     m_TimeScale: 1
@@ -88,7 +82,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 96ab37b5c269ccc40a5d7561cd0782fd, type: 2}
+    m_Motion: {fileID: 7400000, guid: c190165196644a343a53287dc18f571a, type: 2}
     m_Threshold: 0.1875
     m_Position: {x: 0, y: -1}
     m_TimeScale: 1
@@ -96,7 +90,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: cf48448db402c75438ce35513b02b22e, type: 2}
+    m_Motion: {fileID: 7400000, guid: 0f7f09de9b171774493560f690403d54, type: 2}
     m_Threshold: 0.28125
     m_Position: {x: -1, y: 0}
     m_TimeScale: 1
@@ -104,7 +98,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 2e980e3ec3c97c147bfb0e3795a272c9, type: 2}
+    m_Motion: {fileID: 7400000, guid: c2c10deaadd6d564586495b8a8606037, type: 2}
     m_Threshold: 0.375
     m_Position: {x: 1, y: 0}
     m_TimeScale: 1
@@ -112,7 +106,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: cf17db3eab3fd9641aa6cf78ae270213, type: 2}
+    m_Motion: {fileID: 7400000, guid: 10f3f6924c9cd2c45b56eb8cf883ecfc, type: 2}
     m_Threshold: 0.46875
     m_Position: {x: -1, y: 1}
     m_TimeScale: 1
@@ -120,7 +114,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: d77e8461d56a10c43bcdcc649ede3eb9, type: 2}
+    m_Motion: {fileID: 7400000, guid: af482d56416265c49bb2ae3f9d02bf1c, type: 2}
     m_Threshold: 0.5625
     m_Position: {x: 1, y: 1}
     m_TimeScale: 1
@@ -128,7 +122,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: a44c921dab53e8841953dc683e50338a, type: 2}
+    m_Motion: {fileID: 7400000, guid: 9e581c63bb60c5c4d947ca977082943f, type: 2}
     m_Threshold: 0.65625
     m_Position: {x: -1, y: -1}
     m_TimeScale: 1
@@ -136,7 +130,7 @@ BlendTree:
     m_DirectBlendParameter: Blend
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: ccd2bf7eae8e3e44a99a18bf9daf8d3c, type: 2}
+    m_Motion: {fileID: 7400000, guid: 3b8bff8295578b14cbf96c0d553434b9, type: 2}
     m_Threshold: 0.75
     m_Position: {x: 1, y: -1}
     m_TimeScale: 1
@@ -179,7 +173,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: FreeLook
+  m_Name: Locomotion
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions: []

@@ -39,7 +39,7 @@ namespace Katheris.Controller.Brain
 
         private void Awake()
         {
-            if (inputControllerReader == null) inputControllerReader = GetComponent<InputControllerReader>();
+            // if (inputControllerReader == null) inputControllerReader = GetComponent<InputControllerReader>();
             if (cameraTransform == null && Camera.main != null) cameraTransform = Camera.main.transform;
 
             int action = Enum.GetValues(typeof(CharacterAction)).Length;
@@ -51,12 +51,12 @@ namespace Katheris.Controller.Brain
 
         private void OnEnable()
         {
-            if (inputControllerReader != null) inputControllerReader.ActionPressed += RecordBuffer;
+            inputControllerReader.ActionPressed += RecordBuffer;
         }
 
         private void OnDisable()
         {
-            if (inputControllerReader != null) inputControllerReader.ActionPressed -= RecordBuffer;
+            inputControllerReader.ActionPressed -= RecordBuffer;
         }
 
         /// <inheritdoc />
