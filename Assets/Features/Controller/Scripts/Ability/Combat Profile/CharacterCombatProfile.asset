@@ -17,4 +17,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bd1a73cb2b1aa714c936d50c4a77c632, type: 2}
   - {fileID: 11400000, guid: e292bca7e58df12408adef5ce66d61ef, type: 2}
   - {fileID: 11400000, guid: cf954c51f7b61414ab710c43dd7ca06d, type: 2}
-  heavyAttack: {fileID: 0}
+  heavyAttack: {fileID: 11400000, guid: e2dd91612655b8145853f7308c650b6c, type: 2}

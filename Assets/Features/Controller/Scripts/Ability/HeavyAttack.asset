@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4f5ff78d76d6cc46a32f6f81685ccce, type: 3}
   m_Name: HeavyAttack
   m_EditorClassIdentifier: Assembly-CSharp::AbilityData
-  stateName: LightAttack_5
+  stateName: HeavyAttack
   fadeDuration: 0.1
   duration: 0.7
   cancelWindowStart: 0.35

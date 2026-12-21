@@ -265,6 +265,7 @@ MonoBehaviour:
   airMoveSpeed: 5.5
   <Animator>k__BackingField: {fileID: 118588297}
   <CharacterAnimation>k__BackingField: {fileID: 118588300}
+  <CharacterCombatProfile>k__BackingField: {fileID: 11400000, guid: 2da10e2af33452f4b9040a691db40608, type: 2}
 --- !u!4 &118588303
 Transform:
   m_ObjectHideFlags: 0
