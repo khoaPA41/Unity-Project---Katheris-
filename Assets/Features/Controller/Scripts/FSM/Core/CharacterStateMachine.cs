@@ -19,12 +19,11 @@ namespace Katheris.Controller.Core
         public float AirMoveSpeed => airMoveSpeed;
 
         [Header("References")]
-        [SerializeField] private Animator _animator;
-        [SerializeField] private Transform _cameraTransform;
+        [field: SerializeField] public Animator Animator { get; private set; }
+        [field: SerializeField] public CharacterAnimation CharacterAnimation { get; private set; }
 
         public Motor Motor { get; private set; }
         public CharacterBrain Brain { get; private set; }
-
 
         public SuperState CurrentSuperState { get; private set; }
 
