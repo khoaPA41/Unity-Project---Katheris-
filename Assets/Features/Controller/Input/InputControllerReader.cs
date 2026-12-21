@@ -30,11 +30,14 @@ namespace Katheris.Controller.Input
 
         private Controller controller;
 
+
+
         private void Awake()
         {
             // Instantiate the generated InputAction wrapper and bind callbacks to the "Player" action map
             controller = new();
             controller.Player.SetCallbacks(this);
+            LookMouse();
         }
 
         private void OnEnable() => controller.Enable();
@@ -108,6 +111,12 @@ namespace Katheris.Controller.Input
             LookInput = Vector2.zero;
             IsSprintHeld = false;
             IsAttackHeld = false;
+        }
+
+        private void LookMouse()
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 }
