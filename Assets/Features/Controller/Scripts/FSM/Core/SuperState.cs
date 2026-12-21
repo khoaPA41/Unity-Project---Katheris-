@@ -14,9 +14,9 @@ namespace Katheris.Controller.Core
         /// Change Sub state (child state)
         /// </summary>
         /// <param name="newSub"></param>
-        public void ChangeSubState(State newSub)
+        public void ChangeSubState(State newSub, bool forceReenter = false)
         {
-            if (CurrentSubState == newSub) return;
+            if (!forceReenter && CurrentSubState == newSub) return;
             CurrentSubState?.Exit();
             CurrentSubState = newSub;
             CurrentSubState?.Enter();

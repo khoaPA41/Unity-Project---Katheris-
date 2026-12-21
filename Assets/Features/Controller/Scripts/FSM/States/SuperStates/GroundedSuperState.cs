@@ -26,6 +26,14 @@ namespace Katheris.Controller.States.SuperStates
                 return;
             }
 
+            // Attack
+
+            if (CurrentSubState != SM.AbilityState && SM.Brain.TryConsume(Brain.CharacterAction.Attack))
+            {
+                SM.StartAbility(SM.CharacterCombatProfile.lightAttack[0], 0);
+                return;
+            }
+
             // 2. General physics laws when standing on the ground
             SM.Motor.ApplyGroundDownwardForce();
 

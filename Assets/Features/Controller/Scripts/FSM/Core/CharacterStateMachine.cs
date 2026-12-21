@@ -30,7 +30,7 @@ namespace Katheris.Controller.Core
         public SuperState CurrentSuperState { get; private set; }
 
         // Super States
-        public GroundedSuperState GroundedState { get; private set; }
+        public GroundedSuperState GroundedSuperState { get; private set; }
         public InAirSuperState InAirSuperState { get; private set; }
 
         // Sub States
@@ -46,7 +46,7 @@ namespace Katheris.Controller.Core
             Motor = GetComponent<Motor>();
             Brain = GetComponent<CharacterBrain>();
 
-            GroundedState = new GroundedSuperState(this);
+            GroundedSuperState = new GroundedSuperState(this);
             InAirSuperState = new InAirSuperState(this);
 
             MovementState = new MovementState(this);
@@ -58,7 +58,7 @@ namespace Katheris.Controller.Core
 
         private void Start()
         {
-            ChangeSuperState(GroundedState);
+            ChangeSuperState(GroundedSuperState);
         }
 
         private void Update()
@@ -86,6 +86,12 @@ namespace Katheris.Controller.Core
             CurrentSuperState?.Exit();
             CurrentSuperState = newSuper;
             CurrentSuperState?.Enter(entrySubState);
+        }
+
+        public void StartAbility(AbilityData abilityData, int index)
+        {
+            AbilityState.Setup(abilityData, index);
+            CurrentSuperState.ChangeSubState(AbilityState, true);
         }
     }
 }

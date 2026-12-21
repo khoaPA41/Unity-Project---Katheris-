@@ -24,7 +24,7 @@ namespace Katheris.Controller.States.SubState
         {
             if (SM.Motor.IsGrounded && SM.Motor.VerticalVelocity <= 0f)
             {
-                SM.ChangeSuperState(SM.GroundedState, SM.LandingState);
+                SM.ChangeSuperState(SM.GroundedSuperState, SM.LandingState);
                 return;
             }
         }

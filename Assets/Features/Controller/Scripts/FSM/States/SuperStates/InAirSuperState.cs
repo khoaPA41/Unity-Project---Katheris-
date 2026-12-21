@@ -1,4 +1,3 @@
-using Katheris.Controller.Animation;
 using Katheris.Controller.Core;
 
 namespace Katheris.Controller.States.SuperStates
@@ -20,7 +19,7 @@ namespace Katheris.Controller.States.SuperStates
         {
             if (SM.Motor.IsGrounded && SM.Motor.VerticalVelocity <= 0f)
             {
-                SM.ChangeSuperState(SM.GroundedState, SM.LandingState);
+                SM.ChangeSuperState(SM.GroundedSuperState, SM.LandingState);
                 return;
             }
 
