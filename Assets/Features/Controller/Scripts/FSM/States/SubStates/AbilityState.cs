@@ -57,19 +57,5 @@ namespace Katheris.Controller.States.SubState
                 return;
             }
         }
-
-        private void TryCombo(float elapsedTime)
-        {
-            if (elapsedTime >= currentAbility.cancelWindowStart && SM.Brain.TryConsume(Brain.CharacterAction.Attack))
-            {
-                var comboList = SM.CharacterCombatProfile.lightAttack;
-                if (comboIndex + 1 < comboList.Length)
-                {
-                    SM.StartAbility(comboList[comboIndex + 1], comboIndex + 1);
-                    return;
-                }
-            }
-        }
-
     }
 }
