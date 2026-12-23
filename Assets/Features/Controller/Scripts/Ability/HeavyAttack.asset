@@ -15,7 +15,7 @@ MonoBehaviour:
   stateName: HeavyAttack
   fadeDuration: 0.1
   duration: 0.7
-  cancelWindowStart: 0.35
+  cancelWindowStart: 0.9
   animationCurve:
     serializedVersion: 2
     m_Curve:
