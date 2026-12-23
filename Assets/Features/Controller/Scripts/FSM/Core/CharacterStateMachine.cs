@@ -39,6 +39,7 @@ namespace Katheris.Controller.Core
         public FallState FallState { get; private set; }
         public LandingState LandingState { get; private set; }
         public AbilityState AbilityState { get; private set; }
+        public HeavyAttackState HeavyAttackState { get; private set; }
 
 
         private void Awake()
@@ -54,6 +55,8 @@ namespace Katheris.Controller.Core
             FallState = new FallState(this);
             LandingState = new LandingState(this);
             AbilityState = new AbilityState(this);
+            HeavyAttackState = new HeavyAttackState(this);
+
         }
 
         private void Start()
