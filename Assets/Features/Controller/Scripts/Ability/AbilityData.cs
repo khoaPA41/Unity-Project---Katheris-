@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "AbilityData", menuName = "Scriptable Objects/AbilityData")]
