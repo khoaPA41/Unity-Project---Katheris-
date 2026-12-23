@@ -28,11 +28,15 @@ namespace Katheris.Controller.Brain
         /// <inheritdoc />
         public bool IsAttackHeld => inputControllerReader != null && inputControllerReader.IsAttackHeld;
 
+        public bool IsHeavyAttackHeld => inputControllerReader != null && inputControllerReader.IsHeavyAttackHeld;
+
+
         /// <inheritdoc />
         public float AttackHoldTime { get; private set; }
 
         /// <inheritdoc />
         public Transform Target { get; private set; }
+
 
         // Stores expiration timestamps (in unscaledTime) indexed by (int)CharacterAction
         private float[] bufferedExpiredTime;

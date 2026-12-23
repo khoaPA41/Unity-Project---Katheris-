@@ -10,6 +10,7 @@ namespace Katheris.Controller.Brain
     {
         Jump,
         Attack,
+        HeavyAttack,
         Dodge,
         Skill,
         Ultimate
@@ -35,6 +36,7 @@ namespace Katheris.Controller.Brain
         /// True while the attack input is actively held (used for charge or heavy attacks).
         /// </summary>
         bool IsAttackHeld { get; }
+        bool IsHeavyAttackHeld { get; }
 
         /// <summary>
         /// Continuous duration (in seconds) that the attack input has been held down.
@@ -79,10 +81,13 @@ namespace Katheris.Controller.Brain
         public bool IsSprintHeld => false;
 
         public bool IsAttackHeld => false;
+        public bool IsHeavyAttackHeld => false;
 
         public float AttackHoldTime => 0f;
 
         public Transform Target => null;
+
+        public float HeavyAttackHoldTime => throw new System.NotImplementedException();
 
         public bool HasBuffered(CharacterAction characterAction) => false;
 
