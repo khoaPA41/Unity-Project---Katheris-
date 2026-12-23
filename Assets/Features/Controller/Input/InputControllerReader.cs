@@ -9,7 +9,7 @@ namespace Katheris.Controller.Input
     /// Reads raw hardware signals from Unity's Input System (keyboard, mouse, gamepad).
     /// Exposes continuous axis/button states and dispatches discrete action press events without holding gameplay logic.
     /// </summary>
-    public class InputControllerReader : MonoBehaviour, Controller.IPlayerActions
+    public class InputControllerReader : MonoBehaviour, global::Controller.IPlayerActions
     {
         /// <summary>Raw 2D movement vector (WASD / Left Stick).</summary>
         public Vector2 MoveInput { get; private set; }
@@ -23,14 +23,15 @@ namespace Katheris.Controller.Input
         /// <summary>True while the attack button is held down.</summary>
         public bool IsAttackHeld { get; private set; }
 
+        /// <summary>True while the attack button is held down.</summary>
+        public bool IsHeavyAttackHeld { get; private set; }
+
         /// <summary>
         /// Raised immediately when a discrete gameplay button is pressed (used to populate the input buffer).
         /// </summary>
         public event Action<CharacterAction> ActionPressed;
 
-        private Controller controller;
-
-
+        private global::Controller controller;
 
         private void Awake()
         {
@@ -68,7 +69,20 @@ namespace Katheris.Controller.Input
                 IsAttackHeld = false;
             }
         }
-
+        public void OnHeavyAttack(InputAction.CallbackContext context)
+        {
+            // started: initial button press -> mark held state and notify listeners for input buffering
+            if (context.started)
+            {
+                IsHeavyAttackHeld = true;
+                ActionPressed?.Invoke(CharacterAction.HeavyAttack);
+            }
+            // canceled: button released -> clear held state
+            else if (context.canceled)
+            {
+                IsHeavyAttackHeld = false;
+            }
+        }
         public void OnCrouch(InputAction.CallbackContext context)
         {
         }
