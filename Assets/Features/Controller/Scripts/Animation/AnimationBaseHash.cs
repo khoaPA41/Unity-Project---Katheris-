@@ -9,5 +9,7 @@ namespace Katheris.Controller.Animation
         public static readonly int Jump = Animator.StringToHash("Jump");
         public static readonly int Fall = Animator.StringToHash("Fall");
         public static readonly int Landing = Animator.StringToHash("Landing");
+        public static readonly int Dodge = Animator.StringToHash("Dodge");
+
     }
 }
