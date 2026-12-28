@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using Unity.Scripting.LifecycleManagement;
 namespace Katheris.Controller.Brain
 {
     /// <summary>
@@ -77,6 +77,7 @@ namespace Katheris.Controller.Brain
     /// Null-object brain that always outputs zero movement and no buffered actions.
     /// Assigned to outgoing characters during a quick-swap so they finish their active animation without taking new input.
     /// </summary>
+    [NoAutoStaticsCleanup]
     public sealed class NullBrain : ICharacterBrain
     {
         public static readonly NullBrain Instance = new();
