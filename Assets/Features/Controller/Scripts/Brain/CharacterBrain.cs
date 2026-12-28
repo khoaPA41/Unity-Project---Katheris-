@@ -37,7 +37,6 @@ namespace Katheris.Controller.Brain
         /// <inheritdoc />
         public Transform Target { get; private set; }
 
-
         // Stores expiration timestamps (in unscaledTime) indexed by (int)CharacterAction
         private float[] bufferedExpiredTime;
 
@@ -119,6 +118,11 @@ namespace Katheris.Controller.Brain
             camRight.Normalize();
 
             return (camForward * input.y + camRight * input.x).normalized;
+        }
+
+        public void ClearBuffer()
+        {
+            for (int i = 0; i < bufferedExpiredTime.Length; i++) bufferedExpiredTime[i] = -1;
         }
     }
 }

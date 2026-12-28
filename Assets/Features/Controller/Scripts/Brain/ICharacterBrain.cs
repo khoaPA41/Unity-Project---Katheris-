@@ -36,6 +36,7 @@ namespace Katheris.Controller.Brain
         /// True while the attack input is actively held (used for charge or heavy attacks).
         /// </summary>
         bool IsAttackHeld { get; }
+
         bool IsHeavyAttackHeld { get; }
 
         /// <summary>
@@ -68,6 +69,8 @@ namespace Katheris.Controller.Brain
         /// <param name="characterAction">The action to consume.</param>
         /// <returns>True if the action was buffered and successfully consumed.</returns>
         bool TryConsume(CharacterAction characterAction);
+
+        void ClearBuffer();
     }
 
     /// <summary>
@@ -76,18 +79,26 @@ namespace Katheris.Controller.Brain
     /// </summary>
     public sealed class NullBrain : ICharacterBrain
     {
+        public static readonly NullBrain Instance = new();
+
+        private NullBrain() { } // Không cần new nhiều lần gây rác GC
         public Vector3 MovementDirection => Vector3.zero;
 
         public bool IsSprintHeld => false;
 
         public bool IsAttackHeld => false;
+
         public bool IsHeavyAttackHeld => false;
 
         public float AttackHoldTime => 0f;
 
         public Transform Target => null;
 
-        public float HeavyAttackHoldTime => throw new System.NotImplementedException();
+        public float HeavyAttackHoldTime => 0f;
+
+        public bool IsDodgeHeld => false;
+
+        public void ClearBuffer() { }
 
         public bool HasBuffered(CharacterAction characterAction) => false;
 
