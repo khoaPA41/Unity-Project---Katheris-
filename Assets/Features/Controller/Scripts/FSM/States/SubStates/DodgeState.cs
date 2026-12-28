@@ -15,6 +15,11 @@ namespace Katheris.Controller.States.SubState
         {
             time = 0f;
             SM.CharacterAnimation.PlayAnimation(AnimationBaseHash.Dodge, 0.1f, 0);
+            // Tránh trượt thêm 1 frame nếu vừa tiếp đất (từ Airborne) mà không giữ phím di chuyển
+            if (IsNotMove(SM.Brain.MovementDirection))
+            {
+                SM.Motor.StopHorizontalVelocity();
+            }
         }
 
         public override void Exit()
@@ -26,10 +31,15 @@ namespace Katheris.Controller.States.SubState
         {
             time += deltaTime;
 
-            if (time >= 3f)
+            if (time >= 1.5f)
             {
                 SM.CurrentSuperState.ChangeSubState(SM.MovementState);
             }
+        }
+
+        private bool IsNotMove(Vector3 movementDir)
+        {
+            return movementDir.sqrMagnitude <= 0.001f;
         }
     }
 }
