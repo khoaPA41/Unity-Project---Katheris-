@@ -20,12 +20,14 @@ namespace Katheris.Controller.Core
         public float AirMoveSpeed => airMoveSpeed;
 
         [Header("References")]
-        [field: SerializeField] public Animator Animator { get; private set; }
+        // [field: SerializeField] public Animator Animator { get; private set; }
         [field: SerializeField] public CharacterAnimation CharacterAnimation { get; private set; }
         [field: SerializeField] public CharacterCombatProfile CharacterCombatProfile { get; private set; }
 
         public Motor Motor { get; private set; }
-        public CharacterBrain Brain { get; private set; }
+
+        // 1. Chỉ lộ ra Interface, mặc định là NullBrain an toàn tuyệt đối
+        public ICharacterBrain Brain { get; private set; } = NullBrain.Instance;
 
         public SuperState CurrentSuperState { get; private set; }
 
@@ -40,12 +42,21 @@ namespace Katheris.Controller.Core
         public LandingState LandingState { get; private set; }
         public AbilityState AbilityState { get; private set; }
         public HeavyAttackState HeavyAttackState { get; private set; }
+        public DodgeState DodgeState { get; private set; }
 
 
         private void Awake()
         {
             Motor = GetComponent<Motor>();
-            Brain = GetComponent<CharacterBrain>();
+
+            // Unity hỗ trợ tìm mọi MonoBehaviour cài interface ICharacterBrain (cả Player lẫn AI)
+            // Nếu prefab không gắn sẵn Brain nào, nó tự giữ NullBrain.Instance
+
+            if (TryGetComponent<ICharacterBrain>(out var attachedBrain))
+            {
+                SetBrain(attachedBrain);
+            }
+
 
             GroundedSuperState = new GroundedSuperState(this);
             InAirSuperState = new InAirSuperState(this);
@@ -56,8 +67,13 @@ namespace Katheris.Controller.Core
             LandingState = new LandingState(this);
             AbilityState = new AbilityState(this);
             HeavyAttackState = new HeavyAttackState(this);
-
+            DodgeState = new DodgeState(this);
         }
+
+        // 2. Cho phép tráo não lúc Runtime (Quick-Swap, Mind-Control, Cutscene, DI...)
+        private void SetBrain(ICharacterBrain attachedBrain) => Brain = attachedBrain ?? NullBrain.Instance;
+
+        public void DetachBrain() => Brain = NullBrain.Instance;
 
         private void Start()
         {
@@ -69,14 +85,14 @@ namespace Katheris.Controller.Core
             // Clamp deltaTime to a maximum of 0.05s to avoid position jitter during frame lag
             var deltaTimeClamped = MathF.Min(Time.deltaTime, 0.05f);
 
-            // 1. Run SuperState layer -> SubState (load command into Motor)
+            // 1. Cập nhật ý định & timer của Brain TRƯỚC
+            Brain.TickBrain(deltaTimeClamped);
+
+            // 2. State đọc ý định từ Brain và nạp lệnh vận tốc vào Motor
             CurrentSuperState?.Tick(deltaTimeClamped);
 
-            // 2. Combine all CharacterController.Move() calls into a single time
+            // 3. Motor gộp mọi vận tốc gọi CharacterController.Move() 1 lần duy nhất
             Motor.TickMovement(deltaTimeClamped);
-
-            Brain.TickBrain(deltaTimeClamped);
-            // Animation
         }
 
         /// <summary>
