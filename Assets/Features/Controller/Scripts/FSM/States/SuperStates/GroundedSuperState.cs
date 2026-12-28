@@ -19,6 +19,13 @@ namespace Katheris.Controller.States.SuperStates
                 SM.ChangeSuperState(SM.InAirSuperState, SM.JumpState);
                 return;
             }
+
+            if (SM.Brain.TryConsume(Brain.CharacterAction.Dodge))
+            {
+                SM.CurrentSuperState.ChangeSubState(SM.DodgeState);
+                return;
+            }
+
             // Ưu tiên 2: Rời khỏi mặt đất (bước hụt khỏi mép bục)
             if (!SM.Motor.IsGrounded)
             {
