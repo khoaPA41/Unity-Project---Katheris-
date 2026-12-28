@@ -96,6 +96,12 @@ namespace Katheris.Controller.Input
             if (context.started) ActionPressed?.Invoke(CharacterAction.Jump);
         }
 
+        public void OnDodge(InputAction.CallbackContext context)
+        {
+            Debug.Log("Dodge");
+            if (context.started) ActionPressed?.Invoke(CharacterAction.Dodge);
+        }
+
         public void OnLook(InputAction.CallbackContext context) => LookInput = context.ReadValue<Vector2>();
 
         public void OnNext(InputAction.CallbackContext context)
@@ -125,6 +131,7 @@ namespace Katheris.Controller.Input
             LookInput = Vector2.zero;
             IsSprintHeld = false;
             IsAttackHeld = false;
+            IsHeavyAttackHeld = false;
         }
 
         private void LookMouse()
@@ -132,5 +139,6 @@ namespace Katheris.Controller.Input
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+
     }
 }
