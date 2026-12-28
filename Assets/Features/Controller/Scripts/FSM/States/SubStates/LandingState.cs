@@ -6,7 +6,7 @@ namespace Katheris.Controller.States.SubState
 {
     public class LandingState : State
     {
-        float time;
+        private float time;
         public LandingState(CharacterStateMachine characterStateMachine) : base(characterStateMachine)
         {
         }

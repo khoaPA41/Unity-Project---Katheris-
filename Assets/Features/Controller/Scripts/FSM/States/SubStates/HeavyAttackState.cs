@@ -1,5 +1,4 @@
 using UnityEngine;
-using Katheris.Controller.Animation;
 using Katheris.Controller.Core;
 namespace Katheris.Controller.States.SubState
 {
