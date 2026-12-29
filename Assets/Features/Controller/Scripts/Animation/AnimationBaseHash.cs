@@ -6,10 +6,10 @@ namespace Katheris.Controller.Animation
     {
         // State Names in Base_Controller
         public static readonly int Locomotion = Animator.StringToHash("Locomotion");
+        public static readonly int Target = Animator.StringToHash("Target");
         public static readonly int Jump = Animator.StringToHash("Jump");
         public static readonly int Fall = Animator.StringToHash("Fall");
         public static readonly int Landing = Animator.StringToHash("Landing");
         public static readonly int Dodge = Animator.StringToHash("Dodge");
-
     }
 }
