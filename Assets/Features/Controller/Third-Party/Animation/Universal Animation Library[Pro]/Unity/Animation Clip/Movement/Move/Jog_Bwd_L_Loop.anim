@@ -6,7 +6,7 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Armature_Jog_Bwd_L_Loop
+  m_Name: Jog_Bwd_L_Loop
   serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
