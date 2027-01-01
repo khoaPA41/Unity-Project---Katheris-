@@ -1305,69 +1305,21 @@ MonoBehaviour:
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
   AnimatedTarget: {fileID: 118588297}
-  LayerIndex: 0
+  LayerIndex: 1
   Instructions:
-  - FullHash: 725602444
+  - FullHash: 1642863382
     Camera: {fileID: 2002720866}
     ActivateAfter: 0
     MinDuration: 0
-  - FullHash: -1442933014
+  - FullHash: -2116306239
     Camera: {fileID: 2077046108}
     ActivateAfter: 0
     MinDuration: 0
   HashOfParent:
-  - Hash: 788460410
-    HashOfParent: 756556552
-  - Hash: 1914514016
-    HashOfParent: 756556552
-  - Hash: -816720883
-    HashOfParent: 756556552
-  - Hash: -504101501
-    HashOfParent: 756556552
-  - Hash: 2029868089
-    HashOfParent: 756556552
-  - Hash: 268068015
-    HashOfParent: 756556552
-  - Hash: -1851854580
-    HashOfParent: 756556552
-  - Hash: 643617649
-    HashOfParent: 756556552
-  - Hash: -706565624
-    HashOfParent: 756556552
-  - Hash: -409901381
-    HashOfParent: 756556552
-  - Hash: 725602444
-    HashOfParent: -409901381
-  - Hash: -724072978
-    HashOfParent: 725602444
-  - Hash: -274630755
-    HashOfParent: 725602444
-  - Hash: -391585983
-    HashOfParent: 725602444
-  - Hash: 1225974238
-    HashOfParent: 725602444
-  - Hash: -1761929557
-    HashOfParent: 725602444
-  - Hash: -1442933014
-    HashOfParent: -409901381
-  - Hash: -148301771
-    HashOfParent: -1442933014
-  - Hash: 1708411300
-    HashOfParent: -1442933014
-  - Hash: 638011425
-    HashOfParent: -1442933014
-  - Hash: -258505181
-    HashOfParent: -1442933014
-  - Hash: -140628225
-    HashOfParent: -1442933014
-  - Hash: -704762133
-    HashOfParent: -1442933014
-  - Hash: 633588662
-    HashOfParent: -1442933014
-  - Hash: -2012053529
-    HashOfParent: -1442933014
-  - Hash: -1584806580
-    HashOfParent: -1442933014
+  - Hash: 1642863382
+    HashOfParent: 1018227507
+  - Hash: -2116306239
+    HashOfParent: 1018227507
   m_LegacyLookAt: {fileID: 0}
   m_LegacyFollow: {fileID: 0}
 --- !u!1 &947996976
@@ -2470,8 +2422,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2077046106}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.20609157, y: -0.092638224, z: 0.019602798, w: 0.97394055}
-  m_LocalPosition: {x: 0.97565717, y: 3.1828318, z: -3.840499}
+  m_LocalRotation: {x: 0.1683083, y: -0.04579568, z: 0.007828038, w: 0.984639}
+  m_LocalPosition: {x: 0.59397215, y: 2.8547328, z: -4.0261755}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
