@@ -1,3 +1,4 @@
+using Katheris.Controller.Animation;
 using Katheris.Controller.Core;
 
 namespace Katheris.Controller.States.SuperStates
@@ -13,7 +14,8 @@ namespace Katheris.Controller.States.SuperStates
 
         public override void Tick(float deltaTime)
         {
-            // 1. Check the first floor transfer first
+            /*Check Input*/
+
             if (SM.Brain.TryConsume(Brain.CharacterAction.Jump))
             {
                 SM.ChangeSuperState(SM.InAirSuperState, SM.JumpState);

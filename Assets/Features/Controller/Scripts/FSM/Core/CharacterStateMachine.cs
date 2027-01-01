@@ -5,24 +5,27 @@ using Katheris.Controller.States.SubState;
 using Katheris.Controller.Brain;
 using System;
 using Katheris.Controller.Animation;
+using Katheris.Controller.Target;
+using VContainer;
 
 namespace Katheris.Controller.Core
 {
     public class CharacterStateMachine : MonoBehaviour
     {
         [Header("Locomotion Settings")]
-        [SerializeField] private float runSpeed = 6.5f;
-        [SerializeField] private float sprintSpeed = 9.5f;
-        [SerializeField] private float airMoveSpeed = 5.5f;
+        [field: SerializeField] public float runSpeed = 6.5f;
+        [field: SerializeField] public float sprintSpeed = 9.5f;
+        [field: SerializeField] public float airMoveSpeed = 5.5f;
 
-        public float RunSpeed => runSpeed;
-        public float SprintSpeed => sprintSpeed;
-        public float AirMoveSpeed => airMoveSpeed;
+        // public float RunSpeed => runSpeed;
+        // public float SprintSpeed => sprintSpeed;
+        // public float AirMoveSpeed => airMoveSpeed;
 
         [Header("References")]
-        // [field: SerializeField] public Animator Animator { get; private set; }
         [field: SerializeField] public CharacterAnimation CharacterAnimation { get; private set; }
         [field: SerializeField] public CharacterCombatProfile CharacterCombatProfile { get; private set; }
+        [field: SerializeField] public PlayerLockOn PlayerLockOn { get; private set; }
+        public bool IsLockedTarget { get; private set; }
 
         public Motor Motor { get; private set; }
 
@@ -70,6 +73,12 @@ namespace Katheris.Controller.Core
             DodgeState = new DodgeState(this);
         }
 
+        // [Inject]
+        // public void Construct(PlayerLockOn PlayerLockOn)
+        // {
+        //     this.PlayerLockOn = PlayerLockOn;
+        // }
+
         // 2. Cho phép tráo não lúc Runtime (Quick-Swap, Mind-Control, Cutscene, DI...)
         private void SetBrain(ICharacterBrain attachedBrain) => Brain = attachedBrain ?? NullBrain.Instance;
 
@@ -84,6 +93,19 @@ namespace Katheris.Controller.Core
         {
             // Clamp deltaTime to a maximum of 0.05s to avoid position jitter during frame lag
             var deltaTimeClamped = MathF.Min(Time.deltaTime, 0.05f);
+
+            if (Brain.TryConsume(CharacterAction.LockTarget))
+            {
+                if (IsLockedTarget)
+                {
+                    PlayerLockOn.RemoveTargetMember();
+                    IsLockedTarget = false;
+                    return;
+                }
+
+                PlayerLockOn.LockOnTargetMember();
+                IsLockedTarget = PlayerLockOn.CurrentTarget != null;
+            }
 
             // 1. Cập nhật ý định & timer của Brain TRƯỚC
             Brain.TickBrain(deltaTimeClamped);

@@ -14,11 +14,6 @@ namespace Katheris.Controller.Core
         public abstract void Enter();
         public abstract void Tick(float deltaTime);
         public abstract void Exit();
-
-        // public float GetNormalizedTime(Animator animator, string tag, int layer)
-        // {
-
-        // }
     }
 }
 

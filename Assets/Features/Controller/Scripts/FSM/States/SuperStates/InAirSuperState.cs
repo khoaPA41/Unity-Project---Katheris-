@@ -26,7 +26,7 @@ namespace Katheris.Controller.States.SuperStates
             SM.Motor.ApplyGravity(deltaTime);
 
             var dir = SM.Brain.MovementDirection;
-            SM.Motor.SetHorizontalVelocity(dir, SM.AirMoveSpeed);
+            SM.Motor.SetHorizontalVelocity(dir, SM.airMoveSpeed);
             SM.Motor.RotateTowards(dir, deltaTime);
 
             base.Tick(deltaTime);
