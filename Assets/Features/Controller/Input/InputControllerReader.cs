@@ -134,11 +134,16 @@ namespace Katheris.Controller.Input
             IsHeavyAttackHeld = false;
         }
 
+        public void OnLockTarget(InputAction.CallbackContext context)
+        {
+            Debug.Log("Target");
+            if (context.started) ActionPressed?.Invoke(CharacterAction.LockTarget);
+        }
+
         private void LookMouse()
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
-
     }
 }

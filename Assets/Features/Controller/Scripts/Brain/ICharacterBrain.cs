@@ -8,6 +8,7 @@ namespace Katheris.Controller.Brain
     /// </summary>
     public enum CharacterAction
     {
+        LockTarget,
         Jump,
         Attack,
         HeavyAttack,
