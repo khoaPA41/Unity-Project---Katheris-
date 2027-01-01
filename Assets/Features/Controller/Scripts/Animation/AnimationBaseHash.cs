@@ -11,5 +11,8 @@ namespace Katheris.Controller.Animation
         public static readonly int Fall = Animator.StringToHash("Fall");
         public static readonly int Landing = Animator.StringToHash("Landing");
         public static readonly int Dodge = Animator.StringToHash("Dodge");
+
+        public static readonly int FreeLookCamera = Animator.StringToHash("FreeLookCamera");
+        public static readonly int TargetCamera = Animator.StringToHash("TargetCamera");
     }
 }
