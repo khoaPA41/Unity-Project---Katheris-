@@ -107,6 +107,8 @@ namespace Katheris.Controller.Core
                 IsLockedTarget = PlayerLockOn.CurrentTarget != null;
             }
 
+            ChangeCamera(); // Chuyển state trong layer camera, đang test. Nên đổi bằng event
+
             // 1. Cập nhật ý định & timer của Brain TRƯỚC
             Brain.TickBrain(deltaTimeClamped);
 
@@ -133,6 +135,12 @@ namespace Katheris.Controller.Core
         {
             AbilityState.Setup(abilityData, index);
             CurrentSuperState.ChangeSubState(AbilityState, true);
+        }
+
+        private void ChangeCamera()
+        {
+            int camHash = IsLockedTarget ? AnimationBaseHash.TargetCamera : AnimationBaseHash.FreeLookCamera;
+            CharacterAnimation.PlayAnimation(camHash, .1f, 1); // Layer 1 là Camera Layer
         }
     }
 }
